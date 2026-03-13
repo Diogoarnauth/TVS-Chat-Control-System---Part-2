@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+
+MODE="$1"
+case "$MODE" in
+  prod) ln -sf /etc/nginx/nginx.prod.conf /etc/nginx/conf.d/default.conf ;;
+  dev)  ln -sf /etc/nginx/nginx.dev.conf  /etc/nginx/conf.d/default.conf ;;
+  *) echo "Usage: set-mode {prod|dev}" >&2; exit 1 ;;
+esac
+
+nginx -s reload

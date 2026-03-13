@@ -1,0 +1,17 @@
+[Unit]
+Description=Socket para TVS Chat Daemon
+
+RuntimeDirectory=isel/tvschat
+RuntimeDirectoryMode=0755
+
+[Socket]
+ListenStream=/run/isel/tvschat/request
+
+SocketUser=root
+SocketGroup=tvsgrp
+SocketMode=0660
+
+RemoveOnStop=true
+
+[Install]
+WantedBy=sockets.target

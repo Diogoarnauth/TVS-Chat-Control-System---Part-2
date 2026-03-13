@@ -1,0 +1,40 @@
+name: tvschat-probus
+
+services:
+  entry:
+    build: ./entry
+    depends_on:
+      - webapp
+    ports:
+      - "42025:2025"
+      - "40080:80"
+    networks:
+      - frontend_net
+      # nota: llm_net será ligado/desligado com docker network connect/disconnect
+
+  webapp:
+    build:
+      context: ../webapp
+    environment:
+      NODE_PORT: "54315"
+      OLLAMA_URL: "http://llm:11434"
+      OLLAMA_MODEL: "smollm2:135m"
+    networks:
+      - frontend_net
+      - backend_net
+
+  llm:
+    build: ./llm
+    volumes:
+      - ollama_models:/root/.ollama
+    networks:
+      - backend_net
+      - llm_net
+
+networks:
+  frontend_net: {}
+  backend_net: {}
+  llm_net: {}
+
+volumes:
+  ollama_models: {}
